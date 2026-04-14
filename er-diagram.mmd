@@ -1,0 +1,89 @@
+erDiagram
+    STUDENTS {
+        int id PK
+        string name
+        string student_no UK
+        string email
+        string password_hash
+        string role
+        string department
+        float balance
+        string avatar
+        datetime created_at
+    }
+
+    DINING_HALLS {
+        int id PK
+        string name
+        string location
+        int capacity
+        string open_hours
+        string tags
+    }
+
+    MENU_ITEMS {
+        int id PK
+        int hall_id FK
+        string name
+        string description
+        float price
+        int calories
+        string category
+        int is_available
+        int daily_limit
+        string tags
+        string image
+    }
+
+    DAILY_MENU_SCHEDULE {
+        int id PK
+        int hall_id FK
+        int menu_item_id FK
+        date date
+        string meal_type
+        int is_available
+        datetime created_at
+    }
+
+    ORDERS {
+        int id PK
+        int student_id FK
+        int hall_id FK
+        float total
+        string dine_type
+        float packing_fee
+        string status
+        string pickup_time
+        int pickup_no
+        datetime created_at
+    }
+
+    ORDER_ITEMS {
+        int id PK
+        int order_id FK
+        int menu_item_id FK
+        int quantity
+        float price
+    }
+
+    FEEDBACK {
+        int id PK
+        int student_id FK
+        int menu_item_id FK
+        int rating
+        string comment
+        int is_anonymous
+        datetime created_at
+    }
+
+    STUDENTS ||--o{ ORDERS : places
+    DINING_HALLS ||--o{ ORDERS : receives
+    ORDERS ||--|{ ORDER_ITEMS : contains
+    MENU_ITEMS ||--o{ ORDER_ITEMS : referenced_by
+
+    DINING_HALLS ||--o{ MENU_ITEMS : owns
+    DINING_HALLS ||--o{ DAILY_MENU_SCHEDULE : schedules
+    MENU_ITEMS ||--o{ DAILY_MENU_SCHEDULE : arranged_as
+
+    STUDENTS ||--o{ FEEDBACK : writes
+    MENU_ITEMS ||--o{ FEEDBACK : receives

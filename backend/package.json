@@ -1,0 +1,33 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "Campus smart dining backend service",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "lint": "echo \"No linter configured\"",
+    "test": "node src/scripts/sampleData.js",
+    "reset-db": "node src/scripts/sampleData.js",
+    "update-images": "node src/scripts/updateMenuImages.js",
+    "view-students": "node src/scripts/viewStudents.js",
+    "view-teachers": "node src/scripts/viewTeachers.js",
+    "debug-user": "node src/scripts/debugUser.js",
+    "manage-users": "node src/scripts/manageUsers.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}

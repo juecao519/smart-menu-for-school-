@@ -1,0 +1,34 @@
+sequenceDiagram
+    autonumber
+    participant U as 用户
+    participant FE as 前端(OrdersView)
+    participant API as 后端(/api/orders)
+    participant DB as SQLite
+
+    U->>FE: 选择食堂/堂食或打包/菜品数量
+    U->>FE: 点击“提交订单”
+    FE->>API: POST /orders {hall_id, items, dine_type}
+
+    API->>DB: 查询用户余额与角色
+    DB-->>API: balance, role
+    API->>DB: 查询菜品可用性与单价
+    DB-->>API: menu items
+
+    API->>API: 计算菜品金额
+    API->>API: 若dine_type=takeaway则+0.5打包费
+    API->>DB: 校验当日同食堂订单数(生成pickup_no)
+    DB-->>API: next pickup_no
+
+    alt 余额不足
+        API-->>FE: 400 余额不足
+        FE-->>U: 提示“余额不足，请先充值”
+    else 余额充足
+        API->>DB: 事务开始
+        API->>DB: 写入orders(含dine_type, packing_fee, pickup_no)
+        API->>DB: 写入order_items
+        API->>DB: 扣减students.balance
+        API->>DB: 事务提交
+        DB-->>API: success
+        API-->>FE: 201 返回订单信息
+        FE-->>U: 显示“下单成功+取餐号”
+    end

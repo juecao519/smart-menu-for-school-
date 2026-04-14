@@ -1,0 +1,14 @@
+flowchart LR
+    U[用户输入<br/>食堂/用餐方式/菜品数量] --> FE[前端表单校验]
+    FE --> REQ[订单请求 POST /orders]
+    REQ --> AUTH[鉴权中间件JWT]
+    AUTH --> BIZ[订单业务处理<br/>金额计算/打包费/取餐号]
+    BIZ --> TX[数据库事务]
+    TX --> T1[(orders)]
+    TX --> T2[(order_items)]
+    TX --> T3[(students.balance)]
+    T1 --> RES[订单响应JSON]
+    T2 --> RES
+    T3 --> RES
+    RES --> FE2[前端状态刷新<br/>订单列表/余额]
+    FE2 --> UI[页面展示<br/>取餐号、金额、堂食/打包]
